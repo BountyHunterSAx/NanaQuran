@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quran Surah Player</title>
+<style>
+          
+
+    .grid-container {
+        display: grid;
+        grid-template-columns: repeat(10, 1fr); /* Display 10 buttons per row */
+        gap: 1px;
+    }
+
+    .grid-item {
+        text-align: center;
+        border: 1px solid #000; /* Add border around each button */
+        padding: 3px; /* Add padding to create space between borders and button text */
+  }
+  
+  .grid-item button{
+    font-size: 18px;
+  }
+      
+     #audioPlayer {
+            width: 100%; /* Set audio player width to 100% of its container */
+           max-width: 100%;
+        }
+  
+        h1 {
+            text-align: center; /* Align the title in the center */
+        }
+
+         .control-buttonsDIV {
+            display: flex;
+            justify-content: center;
+        }
+  
+        .control-button {
+            padding: 26px; /* Set a larger padding for control buttons */
+            margin: 7px; /* Add some margin around the buttons */
+            font-size: 24px; 
+        }
+  
+          .highlighted {
+            background-color: yellow; /* Highlight the A/B repeated segment */
+        }
+</style>
+
+</head>
+<body>
+    <h1>Quran Surah Player</h1>
+  <hr>
+    <div class="grid-container" id="gridContainer">
+   
+    </div>
+
+    <audio id="audioPlayer" controls style="margin-top: 20px;">
+        Your browser does not support the audio element.
+    </audio>
+<p>
+  
+  </p>
+  
+    <div class="control-buttonsDIV">
+        <button onclick="rewindBig()" class="control-button" style="font-size: 20px;">Rewind 30s</button>
+        <button onclick="rewind()" class="control-button" style="font-size: 20px;">Rewind 10s</button>
+          <button onclick="pausePlay()" class="control-button">Pause/Play</button>
+        <button onclick="forward()" class="control-button" style="font-size: 20px;">Forward 10s</button>
+        <button onclick="forwardBig()" class="control-button" style="font-size: 20px;">Forward 30s</button>
+ 
+    </div>
+
+    <script>
+        let audio = document.getElementById("audioPlayer");
+        let playing =false;
+       
+            const surahs = [
+    "Al-Fatihah", "Al-Baqarah", "Al-Imran", "An-Nisa'", "Al-Ma'idah", "Al-An'am", "Al-A'raf", "Al-Anfal", "At-Tawbah", "Yunus",
+    "Hud", "Yusuf", "Ar-Ra'd", "Ibrahim", "Al-Hijr", "An-Nahl", "Al-Isra", "Al-Kahf", "Maryam", "Ta-Ha",
+    "Al-Anbiya", "Al-Hajj", "Al-Mu'minun", "An-Nur", "Al-Furqan", "Ash-Shu'ara", "An-Naml", "Al-Qasas", "Al-Ankabut", "Ar-Rum",
+    "Luqman", "As-Sajda", "Al-Ahzab", "Saba", "Fatir", "Ya-Sin", "As-Saffat", "Sad", "Az-Zumar", "Ghafir",
+    "Fussilat", "Ash-Shura", "Az-Zukhruf", "Ad-Dukhan", "Al-Jathiyah", "Al-Ahqaf", "Muhammad", "Al-Fath", "Al-Hujurat", "Qaf",
+    "Adh-Dhariyat", "At-Tur", "An-Najm", "Al-Qamar", "Ar-Rahman", "Al-Waqi'a", "Al-Hadid", "Al-Mujadila", "Al-Hashr", "Al-Mumtahanah",
+    "As-Saff", "Al-Jumu'ah", "Al-Munafiqun", "At-Taghabun", "At-Talaq", "At-Tahrim", "Al-Mulk", "Al-Qalam", "Al-Haqqah", "Al-Ma'arij",
+    "Nuh", "Al-Jinn", "Al-Muzzammil", "Al-Muddathir", "Al-Qiyamah", "Al-Insan", "Al-Mursalat", "An-Naba'", "An-Nazi'at", "Abasa",
+    "At-Takwir", "Al-Infitar", "Al-Mutaffifin", "Al-Inshiqaq", "Al-Buruj", "At-Tariq", "Al-A'la", "Al-Ghashiyah", "Al-Fajr", "Al-Balad",
+    "Ash-Shams", "Al-Lail", "Ad-Duhaa", "Ash-Sharh", "At-Tin", "Al-Alaq", "Al-Qadr", "Al-Bayyinah", "Az-Zalzalah", "Al-Adiyat",
+    "Al-Qari'ah", "At-Takathur", "Al-Asr", "Al-Humazah", "Al-Fil", "Quraish", "Al-Ma'un", "Al-Kawthar", "Al-Kafirun", "An-Nasr",
+    "Al-Masad", "Al-Ikhlas", "Al-Falaq", "An-Nas"
+];
+
+        const gridContainer = document.getElementById("gridContainer");
+        surahs.forEach((surah, index) => {
+            const gridItem = document.createElement("div");
+            gridItem.classList.add("grid-item");
+
+            const button = document.createElement("button");
+            button.textContent = surah;
+            button.onclick = () => playSurah(index + 1);
+
+            gridItem.appendChild(button);
+            gridContainer.appendChild(gridItem);
+        });
+      
+        function playSurah(surahNumber) {
+            audio.src = `https://archive.org/download/TvQuran.com__Al-Shuraim/${String(surahNumber).padStart(3, '0')}.mp3`;
+            audio.load();
+            audio.play();
+          playing = true;
+          
+        }
+
+        function rewindBig() {
+            audio.currentTime -= 30;
+        }
+
+        function rewind() {
+            audio.currentTime -= 10;
+        }
+      
+          function forward() {
+        audio.currentTime += 10;
+    }
+
+          function forwardBig() {
+        audio.currentTime += 30;
+    }
+
+        function pausePlay() {
+            if (playing) {
+                audio.pause();
+            } else {
+                audio.play();
+            }
+            playing = !playing;
+        }
+      
+        function toggleLoop() {
+            if (audio.loop) {
+                audio.loop = false;
+            } else {
+                audio.loop = true;
+            }
+        }
+    </script>
+</body>
+</html>
